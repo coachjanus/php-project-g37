@@ -1,70 +1,34 @@
 <?php
-// echo "Welcome to the PHP application! This is the bootstrap file that initializes the application and sets up any necessary configurations.";
 
-// echo $_SERVER['REQUEST_METHOD'];
-// echo $_SERVER['REQUEST_URI'];
-
-// switch ($_SERVER['REQUEST_URI']) {
-//     case '/':
-//         echo "Welcome to the home page!";
-//         break;
-//     case '/about':
-//         echo "This is the about page.";
-//         break;
-//     case '/contact':
-//         echo "This is the contact page.";
-//         break;
-//     default:
-//         echo "404 Not Found";
-//         break;
-// }   
-echo "<a href='/'>Home</a> | <a href='/about'>About</a> | <a href='/contact'>Contact</a>";
+// echo "<a href='/'>Home</a> | <a href='/about'>About</a> | <a href='/contact'>Contact</a>";
 
 function uri() {
     return trim($_SERVER['REQUEST_URI'], '/');
 }
 
-// switch (uri()) {
-//     case '/':
-//         include_once 'Controllers/HomeController.php';
-//         break;
-//     case '/about':
-//         include_once 'Controllers/AboutController.php';
-//         break;
-//     case '/contact':
-//         include_once 'Controllers/ContactController.php';
-//         break;
-//     default:
-//         echo "404 Not Found";
-//         break;
-// }   
+function template($view, $context) {
+    $file = dirname(__DIR__)."/views/$view.php";
+    ob_start();
+    extract($context);
+    include($file);
+    return ob_get_clean();
+}
 
-
-// switch (uri()) {
-//     case '':
-//         include_once 'Controllers/HomeController.php';
-//         break;
-//     case 'about':
-//         include_once 'Controllers/AboutController.php';
-//         break;
-//     case 'contact':
-//         include_once 'Controllers/ContactController.php';
-//         break;
-//     default:
-//         echo "404 Not Found";
-//         break;
-// }   
+function render($view, $context = []) {
+    ob_start();
+    $content = template($view, $context);
+    $layout = dirname(__DIR__)."/views/layouts/app.php";
+    require_once($layout);
+    return str_replace("{{ content }}", $content, ob_get_clean());
+}
 
 $routes = include dirname(__DIR__) . '/config/routes.php';
-// $controllerName = $routes[uri()] ?? null;
-// if ($controllerName) {
-//     include_once "Controllers/{$controllerName}.php";
-// } else {
-//     echo "404 Not Found";
-// }   
+$request = uri();
 
-if (array_key_exists(uri(), $routes)) {
-    include_once "Controllers/{$routes[uri()]}.php";
+if (array_key_exists($request, $routes)) {
+    include_once "Controllers/{$routes[$request]}.php";
+    $controller = new $routes[$request]();
+    $controller->index();
 } else {
     echo "404 Not Found";
 }
