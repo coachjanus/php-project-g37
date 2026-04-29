@@ -15,7 +15,7 @@
 // echo getcwd();
 // echo dirname(__FILE__);
 // echo dirname(__DIR__);
-// echo phpinfo();
+echo phpinfo();
 
 class HomeController {
     // protected $title;
@@ -32,7 +32,9 @@ class HomeController {
     }
 }
 
-$page = new HomeController("Welcome to the Home Page!");
-// echo $page->title;
-echo $page->getTitle();
-$page->index();
+// $page = new HomeController("Welcome to the Home Page!");
+// // echo $page->title;
+// echo $page->getTitle();
+// $page->index();
+
+//  print_r(PDO::getAvailableDrivers());

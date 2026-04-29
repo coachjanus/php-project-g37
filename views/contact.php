@@ -4,8 +4,21 @@
     </header>
     <main>
         <p>This is the <?= $title ?> page content.</p>
-    </main>
-
+    
+        <?php if (!empty($messages)): ?>   
+            <h2>Feedbacks:</h2>
+            <ul>
+                <?php foreach ($messages as $message): ?>
+                    <li>
+                        <strong><?= htmlspecialchars($message['first_name'] . ' ' . $message['last_name']) ?>:</strong> text this message 
+                        <?= htmlspecialchars($message['message']) ?> (<?= htmlspecialchars($message['email']) ?> at <?= htmlspecialchars($message['created_at']) ?>)
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php else: ?>
+            <p>No feedbacks yet.</p>
+        <?php endif; ?>
+    <p>Drop us some message:</p>
     <form class="custom-form form" id="contact-form" method="post" action="/contact">
         <div>
         <label class="form-label" for="name">Your firstname *</label>
@@ -25,4 +38,5 @@
          </div>
         <button class="form-control" type="submit">Send</button>
     </form>
+    </main>
 </article>

@@ -22,6 +22,9 @@ function render($view, $context = []) {
     return str_replace("{{ content }}", $content, ob_get_clean());
 }
 
+require_once dirname(__DIR__)."/app/Core/DotEnv.php";
+(new DotEnv(dirname(__DIR__) . '/.env'))->load();
+
 $routes = include dirname(__DIR__) . '/config/routes.php';
 $request = uri();
 
