@@ -1,6 +1,7 @@
 <?php
+namespace App\Core;
 
-class Request {
+final class Request {
     
     public function __construct(
         public array $get,
@@ -8,6 +9,11 @@ class Request {
         public array $server) 
     {
     }
+
+    public function uri() {
+        return trim($_SERVER['REQUEST_URI'], '/');
+    }
+
 
     public static function createFromGlobals(): self {
         return new self($_GET, $_POST, $_SERVER);

@@ -1,6 +1,9 @@
 <?php
-require_once dirname(__DIR__) . '/Core/StatusCode.php';
-class Response
+namespace App\Core;
+
+use App\Core\StatusCode;
+// require_once dirname(__DIR__) . '/Core/StatusCode.php';
+final class Response
 {
 
     /**
@@ -17,7 +20,7 @@ class Response
     private function sendHeaders(): void
     {
         if (headers_sent($filename, $line)) {
-            throw new Exception("Cannot send headers, the headers have been already sent in {$filename} on line {$line}");
+            throw new \Exception("Cannot send headers, the headers have been already sent in {$filename} on line {$line}");
         }
         http_response_code($this->statusCode->value);
 

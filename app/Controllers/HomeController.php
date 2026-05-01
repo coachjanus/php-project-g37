@@ -1,7 +1,8 @@
 <?php
-// echo "<h1>Welcome to the home page!</h1>";
-require_once dirname(__DIR__) . '/Core/Request.php';
-require_once dirname(__DIR__) . '/Core/Response.php';
+namespace App\Controllers;
+
+use App\Core\{Request, Response};
+
 
 class HomeController {
     public $title;

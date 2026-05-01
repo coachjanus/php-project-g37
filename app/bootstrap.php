@@ -1,10 +1,18 @@
-<?php
+<?php 
+declare(strict_types=1);
 
-// echo "<a href='/'>Home</a> | <a href='/about'>About</a> | <a href='/contact'>Contact</a>";
+require_once __DIR__ . '/../vendor/autoload.php'
+;
+use App\Core\{ DotEnv, Router};
 
-function uri() {
-    return trim($_SERVER['REQUEST_URI'], '/');
-}
+use App\Core\{Request, Kernel};
+
+
+(new DotEnv(dirname(__DIR__) . '/.env'))->load();
+
+// function uri() {
+//     return trim($_SERVER['REQUEST_URI'], '/');
+// }
 
 function template($view, $context) {
     $file = dirname(__DIR__)."/views/$view.php";
@@ -14,24 +22,20 @@ function template($view, $context) {
     return ob_get_clean();
 }
 
-function render($view, $context = []) {
+function render($view, $context = [], $layout = "app") {
     ob_start();
     $content = template($view, $context);
-    $layout = dirname(__DIR__)."/views/layouts/app.php";
+    $layout = dirname(__DIR__)."/views/layouts/$layout.php";
     require_once($layout);
     return str_replace("{{ content }}", $content, ob_get_clean());
 }
 
-require_once dirname(__DIR__)."/app/Core/DotEnv.php";
-(new DotEnv(dirname(__DIR__) . '/.env'))->load();
+// $router = new Router();
 
-$routes = include dirname(__DIR__) . '/config/routes.php';
-$request = uri();
+// include dirname(__DIR__) . '/config/routes.php';
 
-if (array_key_exists($request, $routes)) {
-    include_once "Controllers/{$routes[$request]}.php";
-    $controller = new $routes[$request]();
-    $controller->index();
-} else {
-    echo "404 Not Found";
-}
+// $router->route(uri(), 'GET');
+
+$kernel = new Kernel(enviroment: getenv(name: 'APP_ENV'));
+$request = Request::createFromGlobals();
+$kernel->handler($request);

@@ -1,5 +1,5 @@
 <?php
-
+namespace App\Core;
 enum StatusCode: int{
     case OK = 200;
     case BAD_REQUEST = 400;
