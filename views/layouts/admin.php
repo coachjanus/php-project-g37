@@ -273,13 +273,23 @@
                                         <use xlink:href="#house-fill"></use>
                                     </svg>
                                     Dashboard
-                                </a> </li>
-                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="#"> <svg
+                                </a> 
+                            </li>
+
+                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="/admin/brands"> <svg
                                         class="bi" aria-hidden="true">
                                         <use xlink:href="#file-earmark"></use>
                                     </svg>
-                                    Orders
-                                </a> </li>
+                                    Brands
+                                </a> 
+                            </li>
+                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="/admin/categories"> <svg
+                                        class="bi" aria-hidden="true">
+                                        <use xlink:href="#file-earmark"></use>
+                                    </svg>
+                                    Categories
+                                </a> 
+                            </li>
                             <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="#"> <svg
                                         class="bi" aria-hidden="true">
                                         <use xlink:href="#cart"></use>

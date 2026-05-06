@@ -5,3 +5,19 @@ $router->get('about', "App\Controllers\AboutController", 'index');
 $router->get('contact', "App\Controllers\ContactController", 'index');
 $router->post('contact', "App\Controllers\ContactController", 'create');
 $router->get('admin', "App\Controllers\Admin\Dashboard", 'index');  
+
+$router->get('admin/brands', "App\Controllers\Admin\BrandController", 'index');
+$router->get('admin/brands/create', "App\Controllers\Admin\BrandController", 'create');
+$router->post('admin/brands/store', "App\Controllers\Admin\BrandController", 'store');
+$router->get('admin/brands/edit/{id}', "App\Controllers\Admin\BrandController", 'edit');
+$router->get('admin/brands/show/{id}', "App\Controllers\Admin\BrandController", 'show');
+$router->post('admin/brands/update', "App\Controllers\Admin\BrandController", 'update');
+$router->post('admin/brands/destroy/{id}', "App\Controllers\Admin\BrandController", 'destroy');
+
+$router->get('admin/categories', "App\Controllers\Admin\CategoryController", 'index');
+$router->get('admin/categories/create', "App\Controllers\Admin\CategoryController", 'create');
+$router->post('admin/categories/store', "App\Controllers\Admin\CategoryController", 'store');
+$router->get('admin/categories/edit/{id}', "App\Controllers\Admin\CategoryController", 'edit');
+$router->get('admin/categories/show/{id}', "App\Controllers\Admin\CategoryController", 'show');
+$router->post('admin/categories/update', "App\Controllers\Admin\CategoryController", 'update');
+$router->post('admin/categories/destroy/{id}', "App\Controllers\Admin\CategoryController", 'destroy'); 

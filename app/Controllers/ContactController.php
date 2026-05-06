@@ -11,8 +11,7 @@ class ContactController {
 
     public function __construct() {
         $this->title = "Contact Page";
-        $config = require_once __DIR__ . '/../../config/db.php';
-        $this->pdo = Database::connect($config['db'] ?? []);
+        $this->pdo = Database::connect();
     }    
     public function index() {
         $request = Request::createFromGlobals();

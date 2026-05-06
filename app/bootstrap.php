@@ -10,10 +10,6 @@ use App\Core\{Request, Kernel};
 
 (new DotEnv(dirname(__DIR__) . '/.env'))->load();
 
-// function uri() {
-//     return trim($_SERVER['REQUEST_URI'], '/');
-// }
-
 function template($view, $context) {
     $file = dirname(__DIR__)."/views/$view.php";
     ob_start();
@@ -29,12 +25,6 @@ function render($view, $context = [], $layout = "app") {
     require_once($layout);
     return str_replace("{{ content }}", $content, ob_get_clean());
 }
-
-// $router = new Router();
-
-// include dirname(__DIR__) . '/config/routes.php';
-
-// $router->route(uri(), 'GET');
 
 $kernel = new Kernel(enviroment: getenv(name: 'APP_ENV'));
 $request = Request::createFromGlobals();

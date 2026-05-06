@@ -7,14 +7,15 @@ use \PDOException;
 
 class Database
 {
-    public PDO $pdo;
+    // public PDO $pdo;
     private static $instance = null;
 
-    public static function connect(array $config)
+    public static function connect()
     {
-        $dsn = $config['dsn'] ?? '';
-        $user = $config['user'] ?? '';
-        $password = $config['password'] ?? '';
+        $config = require_once __DIR__ . '/../../config/db.php';
+        $dsn = $config['db']['dsn'] ?? '';
+        $user = $config['db']['user'] ?? '';
+        $password = $config['db']['password'] ?? '';
 
         if(!self::$instance) {
             try {
