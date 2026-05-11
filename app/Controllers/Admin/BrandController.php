@@ -1,33 +1,35 @@
 <?php
 
 namespace App\Controllers\Admin;
+use App\Core\Controller;
+use App\Core\{QueryBuilder, Response};
 
-use App\Core\{Request, Response};
-use App\Models\Brand;
-
-class BrandController
+class BrandController extends Controller
 {
-    protected $title;
+    protected string $title;
+    protected string $layout = 'admin';
+    protected QueryBuilder $query;
     public function __construct() {
+        parent::__construct($this->layout);
         $this->title = "Brand Page";
+        $this->query = new QueryBuilder();
     }
     public function index()
     {
-        $brands = (new Brand())->all();
-        new Response(render('admin/brands/index', ['title' => $this->title, 'brands' => $brands], 'admin'))->send();
-
-        // echo "Brand Index";
+        $this->title = "Brands List";
+        $brands = $this->query->table('brands')->get();
+        new Response($this->render('admin/brands/index', ['title' => $this->title, 'brands' => $brands]))->send();
     }
 
     public function create()
     {
         $this->title = "Create Brand";
-        new Response(render('admin/brands/create', ['title' => $this->title], 'admin'))->send(); 
+        new Response($this->render('admin/brands/create', ['title' => $this->title]))->send(); 
     }
 
     public function store()
     {
-        (new Brand())->create();
+       $this->query->table('brands')->insert($_POST);
         header("Location: /admin/brands");
     }
 
@@ -35,9 +37,9 @@ class BrandController
     {
         $this->title = "Brand Details";
         extract($params);
-        $brand = (new Brand())->find($id);
-        new Response(render('admin/brands/show', ['title' => $this->title, 'id' => $id, 'brand' => $brand], 'admin'))->send();
-        // echo "Brand Show: " . $id;
+        $brand = $this->query->table('brands')->where('id', '=', $id)->first();
+        new Response($this->render('admin/brands/show', ['title' => $this->title, 'id' => $id, 'brand' => $brand]))->send();
+        
     }
 
 
@@ -45,20 +47,20 @@ class BrandController
     {
         $this->title = "Edit Brand";
         extract($params);
-        $brand = (new Brand())->find($id);
-        new Response(render('admin/brands/edit', ['title' => $this->title, 'id' => $id, 'brand' => $brand], 'admin'))->send();
-        // echo "Brand Edit: " . $id;
+        $brand = $this->query->table('brands')->where('id', '=', $id)->first();
+        new Response($this->render('admin/brands/edit', ['title' => $this->title, 'id' => $id, 'brand' => $brand]))->send();
+       
     }
     public function update()
     {
-        (new Brand())->update();
+        $this->query->table('brands')->where('id', '=', $_POST['id'])->update($_POST);
         header("Location: /admin/brands");
     }
 
     public function destroy($params)
    {
        extract($params);
-       (new Brand())->delete($id);
+       $this->query->table('brands')->where('id', '=', $id)->delete();
        header("Location: /admin/brands");
    }
 

@@ -1,14 +1,15 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\{Request, Response};
-class AboutController {
-    public $title;
+use App\Core\{Response, Controller};
+class AboutController extends Controller {
+    public string $title;
+    protected string $layout = 'app';
     public function __construct() {
-        
+        parent::__construct($this->layout);
         $this->title = "About Page";
     }
     public function index() {
-        new Response(render('about', ['title' => $this->title]))->send();
+        new Response($this->render('about', ['title' => $this->title]))->send();
     }
 }

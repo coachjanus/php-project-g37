@@ -1,19 +1,16 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\{Request, Response};
+use App\Core\{Response, Controller};
 
-
-class HomeController {
-    public $title;
+class HomeController extends Controller {
+    public string $title;
+    protected string $layout = 'app';
     public function __construct() {
-        // You can add any initialization code here if needed
-        // echo '<h1>The class "' . __CLASS__ . '" was initiated!</h1>';
+        parent::__construct($this->layout);
         $this->title = "Home Page";
     }
     public function index() {
-        $request = Request::createFromGlobals();
-        new Response(render('index', ['title' => $this->title]))->send();
-        // echo "<h1>Welcome to the {$this->title}!</h1>";
+        new Response($this->render('index', ['title' => $this->title]))->send();
     }
 }

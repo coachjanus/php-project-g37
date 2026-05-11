@@ -8,11 +8,12 @@
     <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
     <meta name="generator" content="Astro v5.13.2">
     <title>Dashboard Admin Template</title>
-    
-    <script src="/assets/js/color-modes.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
-   
+    <script src="/assets/js/color-modes.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
     <link rel="icon" href="/favicon.ico">
     <meta name="theme-color" content="#712cf9">
 
@@ -102,7 +103,7 @@
     </style>
 </head>
 
-<body> 
+<body>
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
         <symbol id="check2" viewBox="0 0 16 16">
             <path
@@ -158,7 +159,8 @@
                         <use href="#check2"></use>
                     </svg> </button> </li>
         </ul>
-    </div> <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+    </div> 
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
         <symbol id="calendar3" viewBox="0 0 16 16">
             <path
                 d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z">
@@ -273,22 +275,29 @@
                                         <use xlink:href="#house-fill"></use>
                                     </svg>
                                     Dashboard
-                                </a> 
+                                </a>
                             </li>
 
-                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="/admin/brands"> <svg
-                                        class="bi" aria-hidden="true">
+                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2"
+                                    href="/admin/brands"> <svg class="bi" aria-hidden="true">
                                         <use xlink:href="#file-earmark"></use>
                                     </svg>
                                     Brands
-                                </a> 
+                                </a>
                             </li>
-                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="/admin/categories"> <svg
-                                        class="bi" aria-hidden="true">
+                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2"
+                                    href="/admin/sections"> <svg class="bi" aria-hidden="true">
+                                        <use xlink:href="#file-earmark"></use>
+                                    </svg>
+                                    Sections
+                                </a>
+                            </li>
+                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2"
+                                    href="/admin/categories"> <svg class="bi" aria-hidden="true">
                                         <use xlink:href="#file-earmark"></use>
                                     </svg>
                                     Categories
-                                </a> 
+                                </a>
                             </li>
                             <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="#"> <svg
                                         class="bi" aria-hidden="true">
@@ -320,7 +329,8 @@
                             <span>Saved reports</span> <a class="link-secondary" href="#" aria-label="Add a new report">
                                 <svg class="bi" aria-hidden="true">
                                     <use xlink:href="#plus-circle"></use>
-                                </svg> </a> </h6>
+                                </svg> </a>
+                        </h6>
                         <ul class="nav flex-column mb-auto">
                             <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="#"> <svg
                                         class="bi" aria-hidden="true">
@@ -370,9 +380,14 @@
                     class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
                     <h1 class="h2">Dashboard</h1>
                     <div class="btn-toolbar mb-2 mb-md-0">
-                        <div class="btn-group me-2"> <button type="button"
-                                class="btn btn-sm btn-outline-secondary">Share</button> <button type="button"
-                                class="btn btn-sm btn-outline-secondary">Export</button> </div> <button type="button"
+                        <div class="btn-group me-2"> 
+                            <button type="button"                             class="btn btn-sm btn-outline-secondary">Share
+                            </button> 
+                            <button type="button"
+                                class="btn btn-sm btn-outline-secondary">Export
+                            </button> 
+                        </div> 
+                        <button type="button"
                             class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1">
                             <svg class="bi" aria-hidden="true">
                                 <use xlink:href="#calendar3"></use>
@@ -380,12 +395,14 @@
                             This week
                         </button>
                     </div>
-                </div> 
-                    {{ content }}
+                </div>
+                {{ content }}
             </main>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.2/dist/chart.umd.js"
         integrity="sha384-eI7PSr3L1XLISH8JdDII5YN/njoSsxfbrkCTnJrzXt+ENP5MOVBxD+l6sEG4zoLp" crossorigin="anonymous"

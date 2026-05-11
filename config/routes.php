@@ -4,6 +4,8 @@ $router->get('', "App\Controllers\HomeController", 'index');
 $router->get('about', "App\Controllers\AboutController", 'index');
 $router->get('contact', "App\Controllers\ContactController", 'index');
 $router->post('contact', "App\Controllers\ContactController", 'create');
+
+
 $router->get('admin', "App\Controllers\Admin\Dashboard", 'index');  
 
 $router->get('admin/brands', "App\Controllers\Admin\BrandController", 'index');
@@ -21,3 +23,12 @@ $router->get('admin/categories/edit/{id}', "App\Controllers\Admin\CategoryContro
 $router->get('admin/categories/show/{id}', "App\Controllers\Admin\CategoryController", 'show');
 $router->post('admin/categories/update', "App\Controllers\Admin\CategoryController", 'update');
 $router->post('admin/categories/destroy/{id}', "App\Controllers\Admin\CategoryController", 'destroy'); 
+
+
+$router->get('admin/sections', "App\Controllers\Admin\SectionController", 'index');
+$router->get('admin/sections/create', "App\Controllers\Admin\SectionController", 'create');
+$router->post('admin/sections/store', "App\Controllers\Admin\SectionController", 'store');
+$router->get('admin/sections/edit/{id}', "App\Controllers\Admin\SectionController", 'edit');
+$router->get('admin/sections/show/{id}', "App\Controllers\Admin\SectionController", 'show');
+$router->post('admin/sections/update', "App\Controllers\Admin\SectionController", 'update');
+$router->post('admin/sections/destroy/{id}', "App\Controllers\Admin\SectionController", 'destroy'); 

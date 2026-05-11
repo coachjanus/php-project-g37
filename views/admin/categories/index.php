@@ -1,11 +1,17 @@
-<article>
+<div class="container">
     <header>
-        <h1>Welcome to the <?= $title ?>!</h1>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h2><?= $title ?></h2>
+            
+            <div class="btn-group me-2"> 
+                <a href="/admin/categories/create" type="button" class="btn btn-sm btn-outline-primary">Create new category</a>
+                </a>         
+            </div> 
+
+        </div>
     </header>
-    <main>
+    <article>
         <?php if (!empty($categories)): ?>   
-            <h2>Categories:</h2>
-<a href="/admin/categories/create" type="button" class="btn btn-primary">Create</a>
             <table class="table">
                 <thead>
                     <tr>
@@ -38,5 +44,5 @@
         <?php else: ?>
             <p>No categories yet.</p>
         <?php endif; ?>
-    </main>
-</article>
+    </article>
+</div>

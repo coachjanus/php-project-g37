@@ -2,14 +2,16 @@
 
 namespace App\Controllers\Admin;
 
-use App\Core\{Request, Response};
+use App\Core\{Request, Response, Controller};
 
-class Dashboard {
-    protected $title;
+class Dashboard extends Controller {
+    protected string $title;
+    protected string $layout = 'admin';
     public function __construct() {
+        parent::__construct($this->layout);
         $this->title = "Dashboard Page";
     }
     public function index() {
-        new Response(render('admin/index', ['title' => $this->title], 'admin'))->send();
+        new Response($this->render('admin/index', ['title' => $this->title]))->send();
     }
 }

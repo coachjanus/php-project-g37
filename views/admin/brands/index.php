@@ -1,11 +1,18 @@
-<article>
+<div class="container">
     <header>
-        <h1>Welcome to the <?= $title ?>!</h1>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h2><?= $title ?></h2>
+            
+            <div class="btn-group me-2"> 
+                <a href="/admin/brands/create" type="button" class="btn btn-sm btn-outline-primary">Create new brand</a>
+                </a>         
+            </div> 
+
+        </div>
     </header>
-    <main>
+    <article>
         <?php if (!empty($brands)): ?>   
-            <h2>Brands:</h2>
-<a href="/admin/brands/create" type="button" class="btn btn-primary">Create</a>
+ 
             <table class="table">
                 <thead>
                     <tr>
@@ -19,7 +26,6 @@
                     <tr>
                     <th scope="row"><?= htmlspecialchars($brand['id']) ?></th>
                     <td><?= htmlspecialchars($brand['name']) ?></td>
-
                     <td>
                     <a href="/admin/brands/show/<?= htmlspecialchars($brand['id']) ?>" class="btn btn-info">View</a>
                     <a href="/admin/brands/edit/<?= htmlspecialchars($brand['id']) ?>" class="btn btn-success">Edit</a>
@@ -38,5 +44,5 @@
         <?php else: ?>
             <p>No brands yet.</p>
         <?php endif; ?>
-    </main>
-</article>
+    </article>
+</div>
