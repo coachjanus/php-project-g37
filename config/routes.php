@@ -32,3 +32,20 @@ $router->get('admin/sections/edit/{id}', "App\Controllers\Admin\SectionControlle
 $router->get('admin/sections/show/{id}', "App\Controllers\Admin\SectionController", 'show');
 $router->post('admin/sections/update', "App\Controllers\Admin\SectionController", 'update');
 $router->post('admin/sections/destroy/{id}', "App\Controllers\Admin\SectionController", 'destroy'); 
+
+
+$router->get('admin/badges', "App\Controllers\Admin\BadgeController", 'index');
+$router->get('admin/badges/create', "App\Controllers\Admin\BadgeController", 'create');
+$router->post('admin/badges/store', "App\Controllers\Admin\BadgeController", 'store');
+$router->get('admin/badges/edit/{id}', "App\Controllers\Admin\BadgeController", 'edit');
+$router->get('admin/badges/show/{id}', "App\Controllers\Admin\BadgeController", 'show');
+$router->post('admin/badges/update', "App\Controllers\Admin\BadgeController", 'update');
+$router->post('admin/badges/destroy/{id}', "App\Controllers\Admin\BadgeController", 'destroy'); 
+
+$router->get('admin/products', "App\Controllers\Admin\ProductController", 'index');
+$router->get('admin/products/create', "App\Controllers\Admin\ProductController", 'create');
+$router->post('admin/products/store', "App\Controllers\Admin\ProductController", 'store');
+$router->get('admin/products/edit/{id}', "App\Controllers\Admin\ProductController", 'edit');
+$router->get('admin/products/show/{id}', "App\Controllers\Admin\ProductController", 'show');
+$router->post('admin/products/update', "App\Controllers\Admin\ProductController", 'update');
+$router->post('admin/products/destroy/{id}', "App\Controllers\Admin\ProductController", 'destroy'); 

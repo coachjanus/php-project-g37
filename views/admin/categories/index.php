@@ -12,6 +12,7 @@
     </header>
     <article>
         <?php if (!empty($categories)): ?>   
+ 
             <table class="table">
                 <thead>
                     <tr>
@@ -32,8 +33,7 @@
                     <form action="/admin/categories/destroy/<?= htmlspecialchars($category['id']) ?>" method="POST" style="display:inline;">
                         <input type="hidden" name="_method" value="DELETE">
                         <button type="submit" class="btn btn-danger">Delete</button>
-                    </form>
-                    <!-- http://localhost:8000/admin/categories/destroy/2 -->
+                    
                     </td>
                     </tr>
                     <?php endforeach; ?>
@@ -43,6 +43,7 @@
 
         <?php else: ?>
             <p>No categories yet.</p>
+            <a href="/admin/categories/create" class="btn btn-secondary">Create new categories</a>
         <?php endif; ?>
     </article>
 </div>

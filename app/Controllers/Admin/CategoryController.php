@@ -1,33 +1,42 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Core\{QueryBuilder, Response, Controller};
-
+use App\Core\{QueryBuilder, Controller, Response};
+use App\Core\{Upload};
 class CategoryController extends Controller {
+    use Upload;
     protected string $title;
     protected string $layout = 'admin';
     protected QueryBuilder $query;
 
     public function __construct() {
         parent::__construct($this->layout);
-        $this->title = "Categories";
         $this->query = new QueryBuilder();
     }
+   
     public function index() {
+        $this->title = "Categories List";
         $categories = $this->query->table('categories')->get();
+        
         new Response($this->render('admin/categories/index', ['title' => $this->title, 'categories' => $categories]))->send();
     }
 
     public function create() {
         $this->title = "Create Category";
-        new Response($this->render('admin/categories/create', ['title' => $this->title]))->send();
+        $sections = $this->query->table('sections')->get();
+        new Response( $this->render('admin/categories/create', ['title' => $this->title, 'sections' => $sections]))->send();
     }   
 
     public function store() {
-        $this->query->table('categories')->insert($_POST);
+        
+        $lastInsertId = $this->query->table('categories')->insert($_POST);
+        
+        $cover = $_FILES['cover'];
+        $cover_url = $this->upload($cover, 'uploads/categories/');
+        
+        $this->query->table('categories')->where('id', '=', $lastInsertId)->update(['cover' => $cover_url]);     
         header("Location: /admin/categories");
     }
-
     public function show($params) {
         $this->title = "Category Details";
         extract($params);
@@ -37,15 +46,30 @@ class CategoryController extends Controller {
 
     public function edit($params) {
         $this->title = "Edit Category";
+        $sections = $this->query->table('sections')->get();
         extract($params);
         $category = $this->query->table('categories')->where('id', '=', $id)->first();
-        new Response($this->render('admin/categories/edit', ['title' => $this->title, 'id' => $id, 'category' => $category]))->send();
+        new Response($this->render('admin/categories/edit', ['title' => $this->title, 'id' => $id, 'category' => $category, 'sections' => $sections]))->send();
     }
 
     public function update() {
         $this->query->table('categories')->where('id', '=', $_POST['id'])->update($_POST);
+        $old_cover = $this->query->table('categories')->select('cover')->where('id', '=', $_POST['id'])->first()['cover'];
+        
+        if (isset($_FILES['cover']) && $_FILES['cover']['error'] === UPLOAD_ERR_OK) {
+                $this->deleteFile($old_cover);
+                $cover = $_FILES['cover'];
+                $cover_url = $this->upload($cover, 'uploads/categories/');
+                $this->query->table('categories')->where('id', '=', $_POST['id'])->update(['cover' => $cover_url]);
+        }
         header("Location: /admin/categories");
     }   
+    protected function deleteFile($fileUrl) {
+        $filePath = $_SERVER['DOCUMENT_ROOT'] . parse_url($fileUrl, PHP_URL_PATH);
+        if (file_exists($filePath)) {
+            unlink($filePath);
+        }
+    } 
 
     public function destroy($params) {
         extract($params);

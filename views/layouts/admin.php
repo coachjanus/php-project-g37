@@ -299,6 +299,20 @@
                                     Categories
                                 </a>
                             </li>
+                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2"
+                                    href="/admin/products"> <svg class="bi" aria-hidden="true">
+                                        <use xlink:href="#file-earmark"></use>
+                                    </svg>
+                                    Products
+                                </a>
+                            </li>
+                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2"
+                                    href="/admin/badges"> <svg class="bi" aria-hidden="true">
+                                        <use xlink:href="#file-earmark"></use>
+                                    </svg>
+                                    Badges
+                                </a>
+                            </li>
                             <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="#"> <svg
                                         class="bi" aria-hidden="true">
                                         <use xlink:href="#cart"></use>
