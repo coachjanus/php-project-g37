@@ -2,7 +2,7 @@
 namespace App\Core;
 
 use App\Core\StatusCode;
-// require_once dirname(__DIR__) . '/Core/StatusCode.php';
+
 final class Response
 {
 

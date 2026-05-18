@@ -1,0 +1,13 @@
+/* Content Styles */
+.h3 {
+    color: #333;
+    font-size: 1.5em;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+.p {
+    color: #555;
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}

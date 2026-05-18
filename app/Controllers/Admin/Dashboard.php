@@ -2,7 +2,7 @@
 
 namespace App\Controllers\Admin;
 
-use App\Core\{Request, Response, Controller};
+use App\Core\Http\{Controller};
 
 class Dashboard extends Controller {
     protected string $title;
@@ -12,6 +12,11 @@ class Dashboard extends Controller {
         $this->title = "Dashboard Page";
     }
     public function index() {
-        new Response($this->render('admin/index', ['title' => $this->title]))->send();
+
+        $response = $this->factory->html(
+            $this->render('admin/index', ['title' => $this->title])
+        );
+
+        $this->emitter->emit($response);
     }
 }

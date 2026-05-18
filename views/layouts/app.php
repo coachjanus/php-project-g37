@@ -3,14 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>My Website</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/assets/css/main.css">
 </head>
-<body>
+<body id="home-page">
+    <!-- navigation -->
+    <header class="app-header">
+        <div class="app-header-logo">
+            <span class="app-header-logo-emphasis">Super pretty </span> store
+        </div>
+        <input type="checkbox" id="check">
+        <label class="btn bars" for="check"><i class="fa-solid fa-bars"></i></label>
+        <nav-component></nav-component>
+        <nav-icons></nav-icons>
+    </header>
+    <main id="main-content" class="app-main">
+
+        <section id="hero" class="hero bg-cover bg-center py-4 px-4"
+            style="background-image: url(/assets/images/hero-bg.jpg);">
+            <div class="container">
+                <p>New Inspiration 2026 </p>
+                <h1 class="text-shadow">20% off on new season </h1>
+                <a href="#!" class="btn btn-hero">Browse collection </a>
+            </div>
+        </section>
+
     <a href='/'>Home</a> | <a href='/about'>About</a> | <a href='/contact'>Contact</a> <?php if (App\Controllers\ProfileController::isAuth()):?> | <a href='/auth/profile'>Profile</a> | <a href='/auth/logout'>Logout</a> <?php else:?> | <a href='/auth/register'>Sign Up</a> | <a href='/auth/login'>Sign In</a><?php endif?>
 
 
 
     {{ content }}
-
+    
+    </main>
+    <footer-component></footer-component>
+    <script type="module" src="/assets/js/main.js"></script>
 </body>
 </html>

@@ -1,8 +1,11 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Core\{QueryBuilder, Controller, Response};
+use App\Core\{QueryBuilder};
+use App\Core\Http\{Controller};
+
 use App\Core\{Upload};
+
 class CategoryController extends Controller {
     use Upload;
     protected string $title;
@@ -17,14 +20,22 @@ class CategoryController extends Controller {
     public function index() {
         $this->title = "Categories List";
         $categories = $this->query->table('categories')->get();
-        
-        new Response($this->render('admin/categories/index', ['title' => $this->title, 'categories' => $categories]))->send();
+
+        $response = $this->factory->html(
+            $this->render('admin/categories/index', ['title' => $this->title, 'categories' => $categories])
+        );
+
+        $this->emitter->emit($response);
     }
 
     public function create() {
         $this->title = "Create Category";
         $sections = $this->query->table('sections')->get();
-        new Response( $this->render('admin/categories/create', ['title' => $this->title, 'sections' => $sections]))->send();
+        $response = $this->factory->html(
+            $this->render('admin/categories/create', ['title' => $this->title, 'sections' => $sections])
+        );
+
+        $this->emitter->emit($response);
     }   
 
     public function store() {
@@ -35,13 +46,18 @@ class CategoryController extends Controller {
         $cover_url = $this->upload($cover, 'uploads/categories/');
         
         $this->query->table('categories')->where('id', '=', $lastInsertId)->update(['cover' => $cover_url]);     
-        header("Location: /admin/categories");
+
+        $this->emitter->emit($this->factory->redirect("/admin/categories"));
     }
     public function show($params) {
         $this->title = "Category Details";
         extract($params);
         $category = $this->query->table('categories')->where('id', '=', $id)->first();
-        new Response($this->render('admin/categories/show', ['title' => $this->title, 'id' => $id, 'category' => $category]))->send();
+        $response = $this->factory->html(
+            $this->render('admin/categories/show', ['title' => $this->title, 'category' => $category])
+        );
+
+        $this->emitter->emit($response);
     }
 
     public function edit($params) {
@@ -49,7 +65,11 @@ class CategoryController extends Controller {
         $sections = $this->query->table('sections')->get();
         extract($params);
         $category = $this->query->table('categories')->where('id', '=', $id)->first();
-        new Response($this->render('admin/categories/edit', ['title' => $this->title, 'id' => $id, 'category' => $category, 'sections' => $sections]))->send();
+        $response = $this->factory->html(
+            $this->render('admin/categories/edit', ['title' => $this->title, 'category' => $category, 'sections' => $sections])
+        );
+
+        $this->emitter->emit($response);
     }
 
     public function update() {
@@ -62,7 +82,8 @@ class CategoryController extends Controller {
                 $cover_url = $this->upload($cover, 'uploads/categories/');
                 $this->query->table('categories')->where('id', '=', $_POST['id'])->update(['cover' => $cover_url]);
         }
-        header("Location: /admin/categories");
+
+        $this->emitter->emit($this->factory->redirect("/admin/categories"));
     }   
     protected function deleteFile($fileUrl) {
         $filePath = $_SERVER['DOCUMENT_ROOT'] . parse_url($fileUrl, PHP_URL_PATH);
@@ -74,6 +95,7 @@ class CategoryController extends Controller {
     public function destroy($params) {
         extract($params);
         $this->query->table('categories')->where('id', '=', $id)->delete();
-        header("Location: /admin/categories");
+
+        $this->emitter->emit($this->factory->redirect("/admin/categories"));
     }
 }

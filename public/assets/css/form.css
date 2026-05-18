@@ -1,0 +1,122 @@
+.contact-container {
+    display: grid;
+    border: 1px red solid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+}
+
+.contact-main {
+    border: 1px solid green;
+    grid-column: 1 / 5;
+
+}
+
+.contact-aside {
+    border: 1px solid blue;
+    grid-column: 5 / 6;
+}
+
+@media (max-width:650px) {
+    .contact-main {
+        border: 1px solid green;
+        grid-column: 1 / 6;
+
+    }
+
+    .contact-aside {
+        border: 1px solid blue;
+        grid-column: 1 / 6;
+    }
+
+}
+/* 
+@media (max-width: 786px) {
+    .contact-header {
+        grid-column: 1 / 4;
+        grid-row: 1;
+
+    }
+    
+    .contact-main {
+        
+        grid-column: 1 / 4;
+        grid-row: 2;
+
+    }
+
+    .contact-aside {
+        
+        grid-column: 1 / 4;
+        grid-row: 3;
+    }
+} */
+
+
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: .5rem 1rem;
+    line-height: 1.5;
+    border: 1px solid var(--accentColor);
+
+}
+input:focus {
+    background-color: darkorange;
+}
+
+.input-group {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.input-group div {
+    flex: 1;
+    overflow-x: hidden;
+}
+
+.form-submit {
+    width: fit-content;
+    padding: .5rem 1rem;
+    background-color: var(--accentColor);
+    color: white;
+    border-radius: 4%;
+    margin-top: 1em;
+    margin-bottom: 1em;
+}
+
+.form-submit:hover {
+    background-color: white;
+    color: var(--accentColor) ;
+}
+
+
+.form-select {
+    display: block;
+    width: 100%;
+    padding: .2rem 2rem .2rem .75rem;
+
+    -moz-padding-start: calc(.75rem - 3px);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+    color: #212529;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml, %3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    background-size: 16px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 0;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.form-select:focus {
+    border-color: #eed8a5;
+    outline: 0;
+    box-shadow: 0 0 0 .25rem rgba(220, 177, 74, 0.25);
+}
+

@@ -70,7 +70,7 @@ class QueryBuilder
         return $this;
     }
 
-    public function join(string $table, string $first, string $operator, string $second, string $type = 'INNER'): self
+    public function joins(string $table, string $first, string $operator, string $second, string $type = 'INNER'): self
     {
         $this->joins[] = "$type JOIN $table ON $first $operator $second";
         return $this;

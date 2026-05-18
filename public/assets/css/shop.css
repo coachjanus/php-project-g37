@@ -1,0 +1,223 @@
+
+.product-container {
+    /* display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center; */
+
+    position: relative;
+    display: grid;
+    gap: 1em;
+    grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+    justify-content: center;
+} 
+
+.shop-header {
+    color: deeppink;
+}
+
+.image img {
+    width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+
+.card {
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--muteColor);
+    
+    min-width: 0;
+    background-color: whitesmoke;
+    max-width: 14rem;
+}
+
+.card-body {
+    width: 100%;
+    min-width: 0;
+}
+
+.card-body .card-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}   
+.card-body .card-text {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+.card-body .btn {
+    background-color: deeppink;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+.card-body .btn:hover {    
+    background-color: darkmagenta;
+} 
+
+.card-body .btn:active {
+    background-color: purple;
+}   
+
+.card-body .btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 20, 147, 0.5);
+}   
+
+.card-body .btn:disabled {
+    background-color: lightgray;
+    cursor: not-allowed;
+}   
+
+.card-body picture {
+    display: block;
+    width: 100%;
+    height: auto;
+}   
+
+.card-body picture img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+.heart {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 24px;
+    height: 24px;
+    fill: red;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.card-figure .icons {
+    position: absolute;
+    top: 2rem;
+    right: 1rem;
+    z-index: -10;
+
+}
+
+.card-figure:hover .icons {
+    z-index: 10;
+}
+
+.card .icons a {
+    text-decoration: none;
+}
+.card .icons a {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: .5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    text-align: center;
+    background-color: white;
+    color: var(--navColor);
+}
+
+.card .icons a:hover {
+    color: var(--accentColor);
+    background-color: var(--muteColor);
+}
+
+
+.badge-sold::before {
+    background-color: gray;
+    color: white;
+    content: "Sold";
+    position: absolute;
+    top: .5rem;
+    right: -1.8rem;
+    width: 6em;
+    text-align: center;
+     z-index: 2;
+    transform: rotate(45deg);
+}   
+
+.badge-new::before {
+    background-color: red;
+    color: white;
+    content: "New";
+    position: absolute;
+    top: .5rem;
+    right: -1.8rem;
+    width: 6em;
+    text-align: center;
+     z-index: 2;
+    transform: rotate(45deg);
+}
+
+.badge-sale::before {
+    background-color: green;
+    color: white;
+    content: "Sale";
+    position: absolute;
+    top: .5rem;
+    right: -1.8rem;
+    width: 6em;
+    text-align: center;
+     z-index: 2;
+    transform: rotate(45deg);
+}
+
+.card-price::before {
+    content: "$";
+}
+
+.catalog-container {
+    /* position: relative; */
+    display: grid;
+    border: 1px red solid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: auto;
+    gap: 1rem;
+}
+
+.row-select {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 1 / 5;
+}
+
+
+.catalog-main {
+    border: 1px solid green;
+    grid-column: 1 / 5;
+
+}
+
+.catalog-aside {
+    border: 1px solid blue;
+    grid-column: 5 / 6;
+    background-color: rgba(255, 255, 255, 0.8);
+   
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.category-title {
+    font-size:.9em;
+    font-weight:600;
+    letter-spacing:.25em;
+    text-transform:uppercase;
+    padding-left: 1rem;
+  }
+
+.category-list {
+    list-style: none;
+}
+

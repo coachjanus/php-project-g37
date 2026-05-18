@@ -1,8 +1,8 @@
 <?php
 
 namespace App\Controllers\Admin;
-use App\Core\Controller;
-use App\Core\{QueryBuilder, Response};
+use App\Core\Http\Controller;
+use App\Core\{QueryBuilder};
 
 class BrandController extends Controller
 {
@@ -18,19 +18,27 @@ class BrandController extends Controller
     {
         $this->title = "Brands List";
         $brands = $this->query->table('brands')->get();
-        new Response($this->render('admin/brands/index', ['title' => $this->title, 'brands' => $brands]))->send();
+        $response = $this->factory->html(
+            $this->render('admin/brands/index', ['title' => $this->title, 'brands' => $brands])
+        );
+
+        $this->emitter->emit($response);
     }
 
     public function create()
     {
         $this->title = "Create Brand";
-        new Response($this->render('admin/brands/create', ['title' => $this->title]))->send(); 
+
+        $response = $this->factory->html(
+            $this->render('admin/brands/create', ['title' => $this->title])
+        );
+
+        $this->emitter->emit($response);
     }
 
     public function store()
     {
-       $this->query->table('brands')->insert($_POST);
-        header("Location: /admin/brands");
+        $this->query->table('brands')->insert($_POST);        $this->emitter->emit($this->factory->redirect("/admin/brands"));
     }
 
     public function show($params)
@@ -38,7 +46,12 @@ class BrandController extends Controller
         $this->title = "Brand Details";
         extract($params);
         $brand = $this->query->table('brands')->where('id', '=', $id)->first();
-        new Response($this->render('admin/brands/show', ['title' => $this->title, 'id' => $id, 'brand' => $brand]))->send();
+
+        $response = $this->factory->html(
+            $this->render('admin/brands/show', ['title' => $this->title, 'brand' => $brand])
+        );
+
+        $this->emitter->emit($response);
         
     }
 
@@ -48,7 +61,12 @@ class BrandController extends Controller
         $this->title = "Edit Brand";
         extract($params);
         $brand = $this->query->table('brands')->where('id', '=', $id)->first();
-        new Response($this->render('admin/brands/edit', ['title' => $this->title, 'id' => $id, 'brand' => $brand]))->send();
+
+        $response = $this->factory->html(
+            $this->render('admin/brands/edit', ['title' => $this->title, 'brand' => $brand])
+        );
+
+        $this->emitter->emit($response);
        
     }
     public function update()

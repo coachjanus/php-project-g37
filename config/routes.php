@@ -5,17 +5,20 @@ $router->get('about', "App\Controllers\AboutController", 'index');
 $router->get('contact', "App\Controllers\ContactController", 'index');
 $router->post('contact', "App\Controllers\ContactController", 'create');
 
+// auth
 $router->get('auth/register', "App\Controllers\RegisterController", 'index');
-
 $router->post('auth/register', "App\Controllers\RegisterController", 'signup');
-
 $router->get('auth/login', "App\Controllers\LoginController", 'index');
-
 $router->post('auth/login', "App\Controllers\LoginController", 'signin');
 $router->get('auth/logout', "App\Controllers\LoginController", 'logout');
-
 $router->get('auth/profile', "App\Controllers\ProfileController", 'index');
 
+// api
+$router->get('api/categories', "App\Controllers\API\CategoryService", 'index');
+$router->get('api/products', "App\Controllers\API\ProductService", 'index');
+
+
+// admin
 $router->get('admin', "App\Controllers\Admin\Dashboard", 'index');  
 
 $router->get('admin/brands', "App\Controllers\Admin\BrandController", 'index');

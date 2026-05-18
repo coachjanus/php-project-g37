@@ -1,8 +1,7 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\{Response, Controller};
-
+use App\Core\Http\{Controller};
 class HomeController extends Controller {
     public string $title;
     protected string $layout = 'app';
@@ -11,6 +10,11 @@ class HomeController extends Controller {
         $this->title = "Home Page";
     }
     public function index() {
-        new Response($this->render('index', ['title' => $this->title]))->send();
+
+        $response = $this->factory->html(
+            $this->render('index', ['title' => $this->title])
+        );
+
+        $this->emitter->emit($response);
     }
 }

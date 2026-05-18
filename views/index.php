@@ -1,6 +1,9 @@
-<article>
-    <header><h1>Welcome to the Home Page!</h1></header>
-    <main>
-        <p>This is the <?= $title ?> content.</p>
-    </main>
-</article>
+<div class="app-main-content">
+            <div class="app-content">
+                <article>
+                    <section>
+                        <div class="product-container px-4 py-4"></div>
+                    </section>
+                </article>
+            </div>
+        </div>
