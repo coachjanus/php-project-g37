@@ -43,7 +43,7 @@ const main = function main() {
 
         fetchData(`${url}/products`)
         .then(products => {
-            // console.log(products['data']);
+
             productContainer.innerHTML = home.populateProductList(products['data']);
 
             // renderButton(productContainer)
@@ -58,7 +58,7 @@ const main = function main() {
         fetchData(`${url}/products`)
         .then(products => {
 
-        shoppingCartItems.innerHTML = shoppingCart.populateShoppingCart(products);
+        shoppingCartItems.innerHTML = shoppingCart.populateShoppingCart(products['data']);
         shoppingCart.renderCart(shoppingCartItems);
         })
         .catch(error => console.error('Error fetching products:', error));

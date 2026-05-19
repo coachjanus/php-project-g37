@@ -72,7 +72,7 @@ export default class Cart {
 
     cartItemTemplate = (product) => `
     <tr class="cart-item" id="id${product.id}">
-        <th class="desc" scope="row"><a class="name-block" href="#"><img src="${product.image}" alt="${product.name}" width="30"> ${product.name}</a></th>
+        <th class="desc" scope="row"><a class="name-block" href="#"><img src="${product.cover}" alt="${product.name}" width="30"> ${product.name}</a></th>
         <td class="product-price">${product.price}</td>
         <td class="qty">
             <div class="number-input quantity" data-id="${product.id}">

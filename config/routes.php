@@ -5,6 +5,8 @@ $router->get('about', "App\Controllers\AboutController", 'index');
 $router->get('contact', "App\Controllers\ContactController", 'index');
 $router->post('contact', "App\Controllers\ContactController", 'create');
 
+
+$router->get('cart', "App\Controllers\CartController", 'index');
 // auth
 $router->get('auth/register', "App\Controllers\RegisterController", 'index');
 $router->post('auth/register', "App\Controllers\RegisterController", 'signup');

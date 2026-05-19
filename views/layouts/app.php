@@ -7,7 +7,7 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/assets/css/main.css">
 </head>
-<body id="home-page">
+<body>
     <!-- navigation -->
     <header class="app-header">
         <div class="app-header-logo">
@@ -16,7 +16,7 @@
         <input type="checkbox" id="check">
         <label class="btn bars" for="check"><i class="fa-solid fa-bars"></i></label>
         <nav-component></nav-component>
-        <nav-icons></nav-icons>
+        <?php if (App\Controllers\ProfileController::isAuth()):?> | <a href='/auth/profile'><i class="fa-solid fa-user-gear"></i>Profile</a> | <a href='/auth/logout'><i class="fa-solid fa-user-xmark"></i>Logout</a> <?php else:?> | <a href='/auth/register'><i class="fa-solid fa-user-plus"></i>Sign Up</a> | <a href='/auth/login'><i class="fa-solid fa-user"></i>Sign In</a><?php endif?><nav-icons></nav-icons>
     </header>
     <main id="main-content" class="app-main">
 
@@ -29,12 +29,8 @@
             </div>
         </section>
 
-    <a href='/'>Home</a> | <a href='/about'>About</a> | <a href='/contact'>Contact</a> <?php if (App\Controllers\ProfileController::isAuth()):?> | <a href='/auth/profile'>Profile</a> | <a href='/auth/logout'>Logout</a> <?php else:?> | <a href='/auth/register'>Sign Up</a> | <a href='/auth/login'>Sign In</a><?php endif?>
-
-
-
     {{ content }}
-    
+
     </main>
     <footer-component></footer-component>
     <script type="module" src="/assets/js/main.js"></script>

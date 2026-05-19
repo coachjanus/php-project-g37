@@ -1,4 +1,4 @@
-<div class="app-main-content">
+<div class="app-main-content" id="home-page">
             <div class="app-content">
                 <article>
                     <section>
@@ -6,4 +6,4 @@
                     </section>
                 </article>
             </div>
-        </div>
+</div>
