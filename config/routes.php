@@ -4,9 +4,11 @@ $router->get('', "App\Controllers\HomeController", 'index');
 $router->get('about', "App\Controllers\AboutController", 'index');
 $router->get('contact', "App\Controllers\ContactController", 'index');
 $router->post('contact', "App\Controllers\ContactController", 'create');
-
+$router->get('catalog', "App\Controllers\CatalogController", 'index');
 
 $router->get('cart', "App\Controllers\CartController", 'index');
+$router->post('api/checkout', "App\Controllers\CartController", 'checkout');
+
 // auth
 $router->get('auth/register', "App\Controllers\RegisterController", 'index');
 $router->post('auth/register', "App\Controllers\RegisterController", 'signup');

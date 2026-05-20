@@ -44,6 +44,7 @@ class LoginController extends Controller {
 
             if ($result) {
                 $user = $user = (new User())
+                ->setId($result['id'])
                 ->setUserEmail($result['email'])
                 ->setUserName($result['username'])
                 ->setPassword($result['password'])

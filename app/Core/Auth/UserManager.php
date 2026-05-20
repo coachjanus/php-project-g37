@@ -40,7 +40,7 @@ class UserManager implements UserManagerInterface
 
     public function isGranted(array $roles): bool
     {
-        if (!is_null($userToken = $this->getUserToken())) {
+        if (is_null($userToken = $this->getUserToken())) {
             return false;
         }
 

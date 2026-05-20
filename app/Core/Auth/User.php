@@ -119,6 +119,12 @@ class User implements UserInterface
         return $this;
     }
 
+    public function setId(int $id): self
+    {
+        $this->id = $id;
+        return $this;
+    }
+
     /**
      * @param bool $enabled
      * @return User

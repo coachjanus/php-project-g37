@@ -42,6 +42,9 @@
                                             </li>
                                         </ul>
                                     </div>
+                                    <div class="cart-footer bg-light">
+                                        <a class="btn btn-hero checkout" href="#!" id="checkout">Checkout</a>              
+                                    </div>
                                 </div>
                             </div>
                         </div>

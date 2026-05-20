@@ -4,9 +4,11 @@ import Store from "./store.js";
 
 
 class CartItem {
-    constructor(id, amount) {
-        this.id = id;
-        this.amount = amount;
+    constructor(product, amount) {
+        this.id = product.id;
+        this.name = product.name;
+        this.price = product.price;
+        this.quantity = amount;
     }
 }
 
@@ -14,7 +16,8 @@ export default class Cart {
 
     cart = [];
 
-    constructor (key = 'basket') {
+    constructor (products, key = 'basket') {
+        this.products = products;
         this.cart = Store.init(key);
         this.cartItemsAmount();
     }
@@ -31,8 +34,7 @@ export default class Cart {
 
         // 3. Find an element inside that shadow root by its ID
         const totalInCart = root.getElementById('total-in-cart');
-        // const totalInCart = document.getElementById('total-in-cart');
-        totalInCart.textContent = this.cart.reduce((prev, cur) => prev + cur.amount, 0);
+        totalInCart.textContent = this.cart.reduce((prev, cur) => prev + cur.quantity, 0);
     }
 
 
@@ -41,13 +43,13 @@ export default class Cart {
         this.cartItemsAmount();
     }
 
-    addProductToCart(cartItem, amount = 1) {
+    addProductToCart(cartItem, quantity = 1) {
         let inCart = this.cart.some(element => element.id==cartItem.id);
 
         if (inCart) {
             for(let item of this.cart) {
                 if (+item.id == cartItem.id) {
-                    item.amount += amount;
+                    item.quantity += quantity;
                     this.saveCart();
                     return;
                 }
@@ -59,13 +61,16 @@ export default class Cart {
         }
     }
 
-    addProductToCartButton(buttons, amount) {
+    addProductToCartButton(buttons, quantity) {
         buttons.forEach(element => {
             element.addEventListener('click', event => {
                 event.preventDefault();
                 let productId = event.target.closest('.icons').dataset.productId;
-                let cartItem = new CartItem(productId, amount);
-                this.addProductToCart(cartItem, amount);
+                // console.log(this.products)
+                let product = this.products[productId-1];
+                let cartItem = new CartItem(product, quantity);
+                // console.log(cartItem)
+                this.addProductToCart(cartItem, quantity);
             })
         });
     }
@@ -79,7 +84,7 @@ export default class Cart {
                 <button class="btn btn-dec">-</button>
                 <input class="quantity-result"
                     type="number" 
-                    value="${product.amount}"
+                    value="${product.quantity}"
                     min="1"
                     max="10"
                     required 
@@ -91,14 +96,15 @@ export default class Cart {
         <td><a class="remove fas fa-trash-alt" href="#!" data-id="${product.id}"></a></td>
     </tr>`;
 
-    populateShoppingCart = (products) => {
-        // console.log(products);
+    populateShoppingCart = () => {
+
         let result = '';
         this.cart.forEach(item => {
-            let product = this.findItem(products, item.id);
-            // console.log(product);
-            product = {...product, amount: item.amount}
-            // console.log(product);
+            // console.log(item);
+            let product = this.findItem(this.products, item.id);
+
+            product = {...product, quantity: item.quantity}
+
             result += this.cartItemTemplate(product)
         });
         return result;
@@ -112,7 +118,7 @@ export default class Cart {
         this.cart.map(item => {
             let price = shoppingCartItems.querySelector(`#id${item.id} .product-price`).textContent;
             
-            tmpTotal = +price * item.amount;
+            tmpTotal = +price * item.quantity;
             
             shoppingCartItems.querySelector(`#id${item.id} .product-subtotal`).textContent = parseFloat(tmpTotal.toFixed(2));
     

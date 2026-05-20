@@ -2,8 +2,8 @@
 
 namespace App\Controllers;
 
-use App\Core\{Controller, Request, Response, QueryBuilder};
-use App\Core\Auth\{User, UserManager};
+use App\Core\{Controller, Response};
+use App\Core\Auth\{UserManager};
 class ProfileController extends Controller
 {
     protected string $layout = "app";
@@ -41,6 +41,9 @@ class ProfileController extends Controller
         if (self::isAuth()) {
             $title = "My profile";
             $user = self::auth();
+
+            // var_dump($user);
+            // exit();
             new Response($this->render('auth/profile', compact("title", "user")))->send() ;
         }else {
             header("Location: /auth/login");
